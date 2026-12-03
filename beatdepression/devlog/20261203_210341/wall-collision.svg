@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 288" role="img" aria-labelledby="title desc">
+  <title id="title">建物との接触判定の実装前後</title>
+  <desc id="desc">実装前は斜めの軌跡が壁を横切る。実装後は壁の手前で軌跡が折れ、壁と平行に進む。丸から矢印の先へ進む。</desc>
+  <rect width="640" height="288" fill="#f2ebe2"/>
+  <path d="M320 22v243" stroke="#bcb3a9" stroke-width="2"/>
+  <g fill="#24211f" font-family="sans-serif" font-size="27" font-weight="bold">
+    <text x="28" y="49">実装前</text>
+    <text x="348" y="49">実装後</text>
+  </g>
+  <g fill="#dfd3c4" stroke="#7b6d60" stroke-width="2">
+    <rect x="156" y="70" width="126" height="183"/>
+    <rect x="476" y="70" width="126" height="183"/>
+  </g>
+  <g stroke="#554b43" stroke-width="5">
+    <path d="M156 70v183M476 70v183"/>
+  </g>
+  <g fill="#4e443b" font-family="sans-serif" font-size="24">
+    <text x="203" y="105">建物</text>
+    <text x="523" y="105">建物</text>
+  </g>
+  <g fill="none" stroke="#ad4714" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M46 229 238 135m-25-1 25 1-14 20"/>
+    <path d="M366 229 456 185V96m-13 17 13-17 13 17"/>
+  </g>
+  <g fill="#f2ebe2" stroke="#ad4714" stroke-width="5">
+    <circle cx="46" cy="229" r="8"/>
+    <circle cx="366" cy="229" r="8"/>
+  </g>
+</svg>

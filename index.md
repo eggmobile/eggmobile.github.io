@@ -59,6 +59,13 @@ through photography, narrative, and physical computing.</p>
   </li>
 
   <li class="area-item">
+    <a class="area-card" href="{{ '/beatdepression/devlog/' | relative_url }}">
+      <img class="area-img" src="{{ '/beatdepression/devlog/home-cover.png' | relative_url }}" alt="" style="aspect-ratio: 1 / 1; object-fit: cover; object-position: 54% center;">
+      <div class="area-label">ゲーム開発日記 (2026 ~)</div>
+    </a>
+  </li>
+
+  <li class="area-item">
     <a class="area-card" href="/apps/">
       <img class="area-img" src="/assets/images/cover/apps.jpg" alt="Software">
       <div class="area-label">アプリ開発 (2013 ~)</div>

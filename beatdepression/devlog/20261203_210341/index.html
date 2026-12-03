@@ -1,0 +1,41 @@
+---
+layout: default
+title: "鬱が壁をすり抜けなくなった。"
+description: "逃走型の鬱が建物にぶつかってから、壁に沿って進むまで。"
+permalink: /beatdepression/devlog/20261203_210341/
+article_id: "001"
+devlog_entry: true
+thumbnail: /beatdepression/devlog/20261203_210341/wall-collision.svg
+thumbnail_fit: contain
+period_label: "2026年12月2日〜3日"
+sitemap: false
+---
+<link rel="stylesheet" href="{{ '/beatdepression/devlog/journal.css' | relative_url }}">
+<article class="bd-journal bd-entry" lang="ja">
+  <header class="bd-entry-head">
+    <a class="bd-journal-link" href="{{ '/beatdepression/devlog/' | relative_url }}">ゲーム開発日記</a>
+    <h1>鬱が壁を<br class="bd-title-break">すり抜けなくなった。</h1>
+    <p class="bd-date"><time datetime="2026-12-02">2026年12月2日</time>〜<time datetime="2026-12-03">3日</time></p>
+  </header>
+  <p class="bd-lead">近づくと逃げる鬱がいます。映像の後半では、プレイヤーのすぐ前にいる鬱が壁沿いに移動し、プレイヤーもその後を追います。以前は、逃げる先に壁があっても、そのまま建物の中に入ることがありました。建物との接触を調べるようにすると、壁に斜めにぶつかった鬱は、その面に沿って逃げるようになりました。</p>
+
+  <figure class="bd-video">
+    <video controls playsinline preload="metadata" width="640" height="476" aria-label="壁沿いに逃げる鬱を追うプレイ映像" aria-describedby="wall-escape-caption">
+      <source src="{{ '/beatdepression/devlog/20261203_210341/wall-escape.mp4' | relative_url }}" type="video/mp4">
+    </video>
+    <figcaption id="wall-escape-caption">プレイ映像（約10秒・音声なし）。後半では、プレイヤーが壁際に寄った鬱を追い、壁に沿って進みます。<a href="{{ '/beatdepression/devlog/20261203_210341/wall-escape.mp4' | relative_url }}">動画ファイルを開く</a></figcaption>
+  </figure>
+
+  <figure class="bd-diagram">
+    <img src="{{ '/beatdepression/devlog/20261203_210341/wall-collision.svg' | relative_url }}" width="640" height="288" alt="真上から見た比較。実装前は斜めの軌跡が壁を横切る。実装後は手前で向きを変え、壁と平行に進む。">
+    <figcaption>模式図　壁に斜めに向かったときの軌跡を、実装前後で比べます。丸は出発点、矢印は進んだ方向を示します。</figcaption>
+  </figure>
+
+  <div class="bd-prose">
+    <h2>壁に残る進路</h2>
+    <p>移動を短い刻みに分け、そのたびに建物と重なるかを調べます。判定には鬱の大きさと高さも使います。壁に重なりそうになったら、その外側に位置を戻します。斜めに向かっていたときは、壁に沿う分だけ移動が残ります。正面から当たり、進める方向がなければ止まります。</p>
+    <p>逃走中の体の向きは、実際に進んだ方向に合わせます。壁際で軌跡が折れると、体の向きも変わります。動けずに止まったときは、それまでの向きを保ちます。</p>
+    <h2>試遊で見たこと</h2>
+    <p>開発記録では、12月2日に作者がエミュレーターで試し、建物の中に入らず壁沿いに逃げることと、角で不自然に震えないことを確認しました。開発用のテストでは、正面から壁に当たって止まる場合も確認しました。次に見たいのは、回転した建物での当たり方と、Dreamcast実機での動きです。</p>
+  </div>
+</article>

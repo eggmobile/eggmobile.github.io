@@ -1,0 +1,103 @@
+.bd-journal {
+  --bd-ink: #24211f;
+  --bd-rule: #bcb3a9;
+  --bd-accent: #f07820;
+  --bd-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif;
+  color: var(--bd-ink);
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+.bd-journal .bd-entry-head {
+  border-top: 4px solid var(--bd-accent);
+  padding-top: clamp(1.3rem, 4vw, 2.4rem);
+  margin-bottom: clamp(1.75rem, 5vw, 3rem);
+}
+.bd-journal .bd-journal-link {
+  display: inline-block;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .23em;
+  margin-bottom: 1.45rem;
+}
+.bd-journal h1, .bd-journal h2, .bd-journal .bd-lead, .bd-journal .bd-entries a {
+  font-family: var(--bd-serif);
+}
+.bd-journal h1 {
+  font-size: clamp(2rem, 6.2vw, 3rem);
+  font-weight: 650;
+  letter-spacing: .025em;
+  line-height: 1.24;
+  margin: 0 0 1.2rem;
+}
+.bd-journal .bd-date, .bd-journal figcaption, .bd-journal .bd-entries time {
+  font-size: .875rem;
+  color: #514943;
+}
+.bd-journal .bd-title-break { display: none; }
+.bd-journal .bd-lead {
+  max-width: 31em;
+  font-size: clamp(1.1rem, 2.7vw, 1.35rem);
+  line-height: 1.85;
+  margin-bottom: clamp(1.7rem, 5vw, 3rem);
+}
+.bd-journal .bd-diagram {
+  margin: 0 0 clamp(2.25rem, 6vw, 3.5rem);
+  border-bottom: 1px solid var(--bd-rule);
+  background: #f2ebe2;
+}
+.bd-journal .bd-diagram img { display: block; width: 100%; height: auto; }
+.bd-journal figcaption { margin: 0; padding: .65rem .85rem .8rem; line-height: 1.6; }
+.bd-journal .bd-prose { max-width: 37em; margin-inline: auto; }
+.bd-journal .bd-prose p { line-height: 1.9; margin-bottom: 1.2rem; }
+.bd-journal h2 {
+  font-size: clamp(1.25rem, 3.5vw, 1.7rem);
+  margin: 2.3rem 0 .7rem;
+  line-height: 1.35;
+}
+.bd-journal .bd-entries { list-style: none; margin: 0 0 3rem; padding: 0; }
+.bd-journal .bd-journal-title {
+  display: block;
+  width: auto;
+  max-width: min(100%, 400px);
+  height: clamp(8.5rem, 22vw, 13rem);
+  object-fit: contain;
+  object-position: left center;
+  margin: 0 0 1.45rem;
+}
+.bd-journal .bd-entries li { border-top: 1px solid var(--bd-rule); }
+.bd-journal .bd-entries li:last-child { border-bottom: 1px solid var(--bd-rule); }
+.bd-journal .bd-entry-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(.75rem, 3vw, 1.5rem);
+  padding: .85rem 0;
+  color: inherit;
+  text-decoration: none;
+}
+.bd-journal .bd-entry-thumbnail {
+  display: block;
+  width: clamp(4.75rem, 18vw, 7rem);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: #f2ebe2;
+}
+.bd-journal .bd-entry-thumbnail-contain { object-fit: contain; }
+.bd-journal .bd-entry-label { min-width: 0; }
+.bd-journal .bd-entry-label .bd-date { display: block; }
+.bd-journal .bd-entry-title {
+  display: block;
+  margin-top: .25rem;
+  font-size: clamp(1.05rem, 3.8vw, 1.65rem);
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+@media (max-width: 450px) {
+  .bd-journal .bd-title-break { display: initial; }
+}
+
+.bd-journal .bd-video { margin: 0 0 clamp(1.75rem, 5vw, 3rem); }
+.bd-journal .bd-video video { display: block; width: 100%; height: auto; background: #24211f; }
+.bd-journal .bd-video figcaption { padding-inline: 0; }
+.bd-journal .bd-video figcaption a { margin-inline-start: .5em; text-decoration: underline; }

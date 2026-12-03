@@ -1,0 +1,28 @@
+---
+layout: default
+title: "ゲーム開発日記"
+permalink: /beatdepression/devlog/
+sitemap: false
+---
+<link rel="stylesheet" href="{{ '/beatdepression/devlog/journal.css' | relative_url }}">
+<section class="bd-journal bd-index" lang="ja">
+  <header class="bd-entry-head">
+    <img class="bd-journal-title" src="{{ '/beatdepression/devlog/journal-title.png' | relative_url }}" width="1154" height="1386" alt="鬱を打つ。">
+    <h1>ゲーム開発日記</h1>
+  </header>
+  {% assign entries = site.pages | where_exp: "entry", "entry.devlog_entry == true" | sort: "url" | reverse %}
+  <ol class="bd-entries">
+    {% for entry in entries %}
+    <li>
+      <a class="bd-entry-card" href="{{ entry.url | relative_url }}">
+        {% assign thumbnail = entry.thumbnail | default: '/beatdepression/devlog/home-cover.png' %}
+        <img class="bd-entry-thumbnail{% if entry.thumbnail_fit == 'contain' %} bd-entry-thumbnail-contain{% endif %}" src="{{ thumbnail | relative_url }}" width="112" height="112" loading="lazy" alt="">
+        <span class="bd-entry-label">
+          <span class="bd-date">{{ entry.period_label | escape }}</span>
+          <span class="bd-entry-title">{{ entry.title | escape }}</span>
+        </span>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
