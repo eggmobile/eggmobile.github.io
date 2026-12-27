@@ -1,0 +1,39 @@
+---
+layout: default
+title: "逃げる鬱が走り出す"
+description: "赤い靴を履いた逃走型の鬱をゲームに組み込みました。走る姿をFlycastの映像で紹介します。"
+permalink: /beatdepression/devlog/20261227_234409/
+article_id: "004"
+devlog_entry: true
+thumbnail: /beatdepression/devlog/20261227_234409/escaping-utsu-flycast.png
+period_label: "2026年12月27日"
+sitemap: false
+---
+<link rel="stylesheet" href="{{ '/beatdepression/devlog/journal.css' | relative_url }}">
+<article class="bd-journal bd-entry" lang="ja">
+  <header class="bd-entry-head">
+    <a class="bd-journal-link" href="{{ '/beatdepression/devlog/' | relative_url }}">ゲーム開発日記</a>
+    <h1>逃げる鬱が走り出す</h1>
+    <p class="bd-date"><time datetime="2026-12-27">2026年12月27日</time></p>
+  </header>
+  <p class="bd-lead">前回作った、赤い靴を履いた鬱をゲームに組み込んだ。近づくと、短い脚を動かして逃げていく。文字の塊だった鬱に、走る姿が加わった。</p>
+  <figure class="bd-video">
+    <video controls playsinline preload="metadata" width="640" height="480"
+      aria-label="赤い靴を履いた逃走型の鬱を追いかけるゲーム映像" aria-describedby="escape-run-caption">
+      <source src="{{ '/beatdepression/devlog/20261227_234409/escaping-utsu-run.mp4' | relative_url }}" type="video/mp4">
+      <a href="{{ '/beatdepression/devlog/20261227_234409/escaping-utsu-run.mp4' | relative_url }}">動画ファイルを開く</a>
+    </video>
+    <figcaption id="escape-run-caption">逃げる鬱を追いかける試作の映像。Flycastでの動作確認、約22秒、音声なし。Dreamcast実機での映像ではない。</figcaption>
+  </figure>
+  <div class="bd-prose">
+    <p>Blenderで作った走行アニメーションを、姿勢ごとの頂点データとして書き出した。ゲームでは動いている間だけ順に再生し、足が止まると待機姿勢へ戻す。壁に沿って逃げる動きにも、この走行を重ねている。</p>
+    <p>組み込みでは、靴まで「鬱」のテクスチャが貼られたり、指定した赤色が白くなったりした。書き出すデータと描画の扱いを見直し、文字を貼る部分と、マテリアルの色で塗る部分を分けた。モデルの大きさは、待機時の幅が通常の鬱と揃うように調整した。</p>
+  </div>
+  <figure class="bd-diagram">
+    <img src="{{ '/beatdepression/devlog/20261227_234409/escaping-utsu-flycast.png' | relative_url }}" width="982" height="1022" loading="lazy" alt="Flycastのゲーム画面。左に通常の鬱と、短い脚で赤い靴を履いた逃走型の鬱が並び、右に棒を持つ主人公が立っている。">
+    <figcaption>通常の鬱と、専用モデルを使った逃走型。胴体と靴の赤、脚と靴底の白が見える。</figcaption>
+  </figure>
+  <div class="bd-prose">
+    <p><a href="{{ '/beatdepression/devlog/20261215_233014/' | relative_url }}">前回のモデリング画面</a>で見ていたかたちが、街の中を走るようになった。今回はエミュレーターでの確認まで。Dreamcast実機での見え方と処理負荷は、引き続き確かめる。</p>
+  </div>
+</article>
